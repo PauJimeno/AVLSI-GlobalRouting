@@ -3,7 +3,7 @@ import json
 from BaseOptimizer import BaseOptimizer
 from RoutingDrawer import RoutingDrawer
 
-instance_path = 'instances/pdf_instance.json'
+instance_path = 'instances/random_5_5.json'
 solution_path = 'out'
 
 def load_json(path):

@@ -29,6 +29,7 @@ class BaseOptimizer(GenericOptimizer):
             self.encoding.set_roots(self.d) +
             self.encoding.set_terminals(self.y) +
             self.encoding.link_nodes(self.p, self.y)
+            #self.encoding.no_leafs(self.y, self.p)
         )
 
         # Set the objective function (minimize routing distance)

@@ -12,17 +12,14 @@ class RoutingDrawer:
         self.points = net_points
 
     # ---------- helpers ----------
-    def _node(self, i, j):
-        return i * self.cols + j
-
     def _rc(self, v):
         return divmod(v, self.cols)
 
     def _prepare(self):
         # Undirected, deduplicated, sorted edges per net
         self.nets = [sorted({tuple(sorted(e)) for e in net}) for net in self.edges]
-        # Terminals as node ids
-        self.terms = [{self._node(i, j) for i, j in pts} for pts in self.points]
+        # Terminals are already node ids
+        self.terms = [set(pts) for pts in self.points]
 
     def _pos(self, k, v):
         """Position of net k in cell v: cell centre + the net's fixed offset."""
