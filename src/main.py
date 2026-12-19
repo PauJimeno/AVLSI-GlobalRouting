@@ -3,7 +3,7 @@ import json
 from BaseOptimizer import BaseOptimizer
 from RoutingDrawer import RoutingDrawer
 
-instance_path = 'instances/random_5_5.json'
+instance_path = 'instances/channel_3_10.json'
 solution_path = 'out'
 
 def load_json(path):
@@ -15,7 +15,10 @@ def load_json(path):
 instance = load_json(instance_path)
 n = instance['rows']
 m = instance['cols']
-capacity = instance['edge_capacity']
+capacity = {
+    int(k): {int(inner_k): v for inner_k, v in inner.items()}
+    for k, inner in instance['edge_capacity'].items()
+}
 points = instance['net_points']
 instance_id = instance['id']
 
@@ -26,8 +29,8 @@ if optimizer.solve_routing():
     edges = optimizer.get_model()
     length = sum([len(net) for net in edges])
     print(f'Routing length: {length}')
-    drawer = RoutingDrawer(n, m, edges, points)
-    drawer.draw(f'{solution_path}/{instance_id}.svg')
+    #drawer = RoutingDrawer(n, m, edges, points)
+    #drawer.draw(f'{solution_path}/{instance_id}.svg')
 
 else:
     print('Instance is unroutable')

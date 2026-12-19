@@ -9,6 +9,8 @@ class RandomGrid(InstanceGenerator):
         self.expected_points = expected_points
         self.p = 1/expected_points # Probability of success (Geometric Distribution)
 
+        self.build_capacity()
+
     def random_cell(self, n_cand, candidates):
         if n_cand >= self.rows*self.cols:
             raise "Ran out of positions to sample"
@@ -36,3 +38,4 @@ class RandomGrid(InstanceGenerator):
             # Add extra points based on a geometric distribution
             while random.random() >= self.p: # Geometric distribution attempts
                 self.points[k].append(self.random_cell(n_cand, candidates))
+                n_cand += 1

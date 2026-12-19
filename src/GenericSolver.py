@@ -1,17 +1,17 @@
 import time
 from z3 import *
 
-class GenericOptimizer:
-    def __init__(self):
+class GenericSolver:
+    def __init__(self, engine):
         # Solving time
         self.computing_time = 0
 
         # Solver definition
-        self.optimizer = Optimize()
+        self.engine = engine
 
     def solve_routing(self):
         time_before = time.time()
-        has_solution = self.optimizer.check() == sat
+        has_solution = self.engine.check() == sat
         self.computing_time = round(time.time() - time_before, 3)
 
         return has_solution
