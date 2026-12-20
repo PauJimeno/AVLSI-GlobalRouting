@@ -1,11 +1,11 @@
 from z3 import *
 
-
 class BooleanEncoding:
     def __init__(self, n, m, graph, net_points, capacity):
         self.rows = n
         self.cols = m
         self.edges = graph
+        self.arc_set = set(graph)
         self.points = net_points
         self.capacity = capacity
         self.n_nets = len(net_points)
@@ -39,6 +39,10 @@ class BooleanEncoding:
         for k in range(self.n_nets):
             for v in range(self.n_nodes):
                 neighs = [p[k][(u, v)] for u in self.neighbours(v)]
+                if not neighs:
+                    if self.points[k][0] != v:
+                        const.append(Not(y[k][v]))  # an isolated cell can never be in the net
+                    continue
                 if self.points[k][0] != v:
                     const.append(Implies(y[k][v], PbEq([(q, 1) for q in neighs], 1)))
                     const.append(Implies(Not(y[k][v]), Not(Or(neighs))))
@@ -68,7 +72,7 @@ class BooleanEncoding:
         return const
 
     # ---------- pure boolean connectivity (replaces d) ----------
-    def layered_reachability(self, p):
+    def layered_reachability(self, p, y):
         """
         R[k,v,i] = "v is reached from the root of net k within i steps along true arcs".
         Only the implication R -> support is needed: each terminal's R unrolls into a
@@ -103,9 +107,13 @@ class BooleanEncoding:
                             support.append(And(p[k][(u, v)], R(u, i - 1)))
                     const.append(Implies(r[v, i], Or(support)))
 
-            # Every terminal must be reached within Dk steps
-            for t in self.points[k]:
-                const.append(R(t, Dk))
+            # Any cell in the net must reach the root within Dk steps
+            for v in range(self.n_nodes):
+                if v == root:
+                    continue
+                # Any cell in the net must reach the root within Dk steps
+                const.append(Implies(y[k][v], R(v, Dk)))
+
         return const
 
     # ---------- redundant constraints (optional) ----------
@@ -115,6 +123,9 @@ class BooleanEncoding:
             for u in range(self.n_nodes):
                 if u not in self.points[k]:
                     child = [p[k][(u, v)] for v in self.neighbours(u)]
+                    if not child:
+                        const.append(Not(y[k][u]))
+                        continue
                     const.append(Implies(y[k][u], Or(child)))
         return const
 
@@ -148,7 +159,9 @@ class BooleanEncoding:
         for di, dj in self.adj:
             ni, nj = i + di, j + dj
             if 0 <= ni < self.rows and 0 <= nj < self.cols:
-                res.append(ni * self.cols + nj)
+                w = ni * self.cols + nj
+                if (idx, w) in self.arc_set:
+                    res.append(w)
         return res
 
     def steiner_length(self, net):

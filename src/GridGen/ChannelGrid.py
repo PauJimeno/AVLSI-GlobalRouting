@@ -1,7 +1,7 @@
 import random
 import math
 
-from src.InstanceGenerator import InstanceGenerator
+from GridGen.InstanceGenerator import InstanceGenerator
 
 class ChannelGrid(InstanceGenerator):
     def __init__(self, n, m, capacity, inst_id, n_nets, p_empty):

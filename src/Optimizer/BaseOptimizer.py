@@ -1,28 +1,32 @@
 from z3 import *
 import time
 
-from GenericSolver import GenericSolver
-from BaseEncoding import BaseEncoding
+from Optimizer.GenericSolver import GenericSolver
+from Optimizer.BaseEncoding import BaseEncoding
+from Optimizer.BooleanEncoding import BooleanEncoding
 
 
 class BaseOptimizer(GenericSolver):
-    def __init__(self, n, m, capacity, points):
+    def __init__(self, n, m, capacity, points, build_solver=True):
         super().__init__()
         self.rows = n
         self.cols = m
         self.points = points
         self.capacity = capacity
-        self.edges = self.compute_edges(n, m)
+        self.edges = [(u, v) for (u, v) in self.compute_edges(n, m) if capacity[u][v] > 0]
         self.n_nets = len(points)
-        self.encoding = BaseEncoding(n, m, self.edges, points, capacity)
+        self.encoding = BooleanEncoding(n, m, self.edges, points, capacity)
 
         self.y, self.p, self.d = None, None, None
+        if build_solver:  # skip the big D = n*m model when greedy gives U
+            self.set_variables()
+            self.set_bool_constraints(self.solver)
 
         # Instantiate the model variables
         self.set_variables()
 
         # Add constraints to the solver engine
-        self.set_constraints(self.solver)
+        self.set_bool_constraints(self.solver)
 
     def optimize_routing(self, net_lengths):
         # Update net lengths from found solution
@@ -32,7 +36,7 @@ class BaseOptimizer(GenericSolver):
         self.set_variables()
 
         # Set up optimizer vars and constraints
-        self.set_constraints(self.optimizer)
+        self.set_bool_constraints(self.optimizer)
 
         # Add upper bound from the found solution net lengths
         self.optimizer.add(
@@ -40,34 +44,42 @@ class BaseOptimizer(GenericSolver):
         )
 
         # Optimize through soft constraints
-        #for k in range(self.n_nets):
-        #    for v in range(self.rows*self.cols):
-        #        self.optimizer.add_soft(Not(self.y[k][v]), 1)
-
-        # Set the objective function (minimize routing distance)
-        self.optimizer.minimize(self.encoding.routing_length(self.y))
+        for k in range(self.n_nets):
+            for v in range(self.rows*self.cols):
+                self.optimizer.add_soft(Not(self.y[k][v]), 1)
 
         time_before = time.time()
-        self.optimizer.check() # No need to check for sat because instance is checked before optimizing
+        result = self.optimizer.check()
         self.computing_time = round(time.time() - time_before, 3)
+        return result  # sat / unknown, so the caller can see timeouts
 
 
     def set_constraints(self, engine):
         engine.add(
             self.encoding.exactly_one_parent(self.y, self.p) +
-            self.encoding.propagate_depth(self.p, self.y, self.d) +
+            #self.encoding.propagate_depth(self.p, self.y, self.d) +
             self.encoding.edge_capacity(self.p) +
-            self.encoding.set_roots(self.d) +
+            #self.encoding.set_roots(self.d) +
             self.encoding.set_terminals(self.y) +
             self.encoding.link_nodes(self.p, self.y) +
             self.encoding.no_leafs(self.y, self.p) +
             self.encoding.distance_lower_bound(self.y)
         )
 
+    def set_bool_constraints(self, engine):
+        engine.add(
+            self.encoding.exactly_one_parent(self.y, self.p) +
+            self.encoding.edge_capacity(self.p) +
+            self.encoding.set_terminals(self.y) +
+            self.encoding.link_nodes(self.p, self.y) +
+            self.encoding.layered_reachability(self.p, self.y) +
+            self.encoding.no_leafs(self.y, self.p)
+        )
+
     def set_variables(self):
         self.y = self.encoding.node_variable()
         self.p = self.encoding.edge_variable()
-        self.d = self.encoding.distance_variable()
+        #self.d = self.encoding.distance_variable()
 
     @staticmethod
     def compute_edges(n, m):

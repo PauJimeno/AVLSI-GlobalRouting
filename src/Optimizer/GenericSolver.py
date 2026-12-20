@@ -8,6 +8,8 @@ class GenericSolver:
 
         # Solver definition
         self.optimizer = Optimize()
+        self.optimizer.set("maxsat_engine", "rc2")
+        #self.optimizer.set("enable_sls", True)
         self.solver = Solver()
 
     def solve_routing(self):
