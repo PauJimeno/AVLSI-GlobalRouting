@@ -10,6 +10,9 @@ class BaseEncoding:
         self.n_nets = len(net_points)
         self.n_nodes = n*m
 
+        # Net lengths (n*m by default)
+        self.net_lengths = [n*m for _ in range(self.n_nets)]
+
         # Top, down, left, right neighbours relative to (0,0)
         self.adj = [(0,1), (1,0), (0,-1), (-1,0)]
 
@@ -27,8 +30,12 @@ class BaseEncoding:
         return [[Bool(f'Y{k}_{v}') for v in range(self.n_nodes)] for k in range(self.n_nets)]
 
     def distance_variable(self):
-        n_bits = self.n_nodes.bit_length() # Number of bits needed to represent the number of nodes
-        return [[BitVec(f'D{k}_{v}', n_bits) for v in range(self.n_nodes)] for k in range(self.n_nets)]
+        var = []
+        for k in range(self.n_nets):
+            n_bits = self.net_lengths[k].bit_length() # Number of bits needed to represent the net length
+            var.append([BitVec(f'D{k}_{v}', n_bits) for v in range(self.n_nodes)])
+
+        return var
 
     def exactly_one_parent(self, y, p):
         const = []
@@ -114,9 +121,20 @@ class BaseEncoding:
 
         return const
 
+    def distance_upper_bound(self, y, net_ub):
+        const = []
+        for k in range(self.n_nets):
+            ub = net_ub[k]
+            const.append(Sum([y[k][u] for u in range(self.n_nodes)])-1<=ub)
+
+        return const
+
     def routing_length(self, y):
         # Number of edges and an n node tree (n-1) * K (K = #nets)
         return Sum([y[k][u] for u in range(self.n_nodes) for k in range(self.n_nets)]) - self.n_nets
+
+    def update_net_length(self, net_length):
+        self.net_lengths = net_length
 
     def neighbours(self, idx):
         neigh_pos = []
