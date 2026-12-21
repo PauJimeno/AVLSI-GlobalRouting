@@ -1,0 +1,148 @@
+instances_suite_overnight/adv_10x10_c1_x3_g3_p2_s0.json
+  greedy=64 (0.481s)  exact=64 [timeout] (1208.565s)
+instances_suite_overnight/adv_10x10_c1_x3_g3_p2_s1.json
+  greedy=66 (0.537s)  exact=66 [timeout] (1208.664s)
+instances_suite_overnight/adv_10x10_c2_x4_g2_p2_s0.json
+  greedy=109 (1.24s)  exact=109 [timeout] (1221.101s)
+instances_suite_overnight/adv_10x10_c2_x4_g2_p2_s1.json
+  greedy=120 (1.252s)  exact=120 [timeout] (1225.024s)
+instances_suite_overnight/adv_8x8_c1_x2_g2_p2_s0.json
+  greedy=33 (0.28s)  exact=33 [timeout] (1201.983s)
+instances_suite_overnight/adv_8x8_c1_x2_g2_p2_s1.json
+  greedy=31 (0.272s)  exact=31 [timeout] (1201.767s)
+instances_suite_overnight/adv_8x8_c1_x3_g3_p3_s0.json
+  greedy=50 (0.37s)  exact=50 [timeout] (1203.246s)
+instances_suite_overnight/adv_8x8_c1_x3_g3_p3_s1.json
+  greedy=53 (0.347s)  exact=53 [timeout] (1202.968s)
+instances_suite_overnight/adv_8x8_c2_x3_g2_p2_s0.json
+  greedy=68 (0.679s)  exact=68 [timeout] (1205.309s)
+instances_suite_overnight/adv_8x8_c2_x3_g2_p2_s1.json
+  greedy=67 (0.668s)  exact=67 [timeout] (1205.256s)
+instances_suite_overnight/adv_8x8_c2_x4_g2_p3_s0.json
+  greedy=92 (0.861s)  exact=92 [timeout] (1208.824s)
+instances_suite_overnight/adv_8x8_c2_x4_g2_p3_s1.json
+  greedy=89 (0.855s)  exact=89 [timeout] (1208.198s)
+instances_suite_overnight/channel_4x10_k6_e10_s0.json
+  greedy=64 (0.668s)  exact=64 [optimal] (6.483s)
+instances_suite_overnight/channel_4x10_k6_e10_s1.json
+  greedy=59 (0.564s)  exact=59 [optimal] (6.799s)
+instances_suite_overnight/channel_4x8_k4_e0_s0.json
+  greedy=56 (0.599s)  exact=56 [optimal] (3.127s)
+instances_suite_overnight/channel_4x8_k4_e0_s1.json
+  greedy=53 (0.496s)  exact=53 [optimal] (3.044s)
+instances_suite_overnight/channel_6x10_k5_e20_s0.json
+  greedy=59 (0.697s)  exact=59 [optimal] (10.905s)
+instances_suite_overnight/channel_6x10_k5_e20_s1.json
+  greedy=60 (0.693s)  exact=60 [optimal] (13.528s)
+instances_suite_overnight/degree_8x8_k5_p2_s0.json
+  greedy=23 (0.215s)  exact=23 [optimal] (5.199s)
+instances_suite_overnight/degree_8x8_k5_p2_s1.json
+  greedy=35 (0.356s)  exact=35 [optimal] (5.854s)
+instances_suite_overnight/degree_8x8_k5_p3_s0.json
+  greedy=24 (0.264s)  exact=24 [optimal] (5.249s)
+instances_suite_overnight/degree_8x8_k5_p3_s1.json
+  greedy=48 (0.597s)  exact=48 [optimal] (7.785s)
+instances_suite_overnight/degree_8x8_k5_p4_s0.json
+  greedy=30 (0.341s)  exact=30 [optimal] (5.576s)
+instances_suite_overnight/degree_8x8_k5_p4_s1.json
+  greedy=53 (0.756s)  exact=53 [optimal] (12.589s)
+instances_suite_overnight/degree_8x8_k5_p5_s0.json
+  greedy=54 (0.769s)  exact=54 [optimal] (6.183s)
+instances_suite_overnight/degree_8x8_k5_p5_s1.json
+  greedy=57 (0.834s)  exact=56 [optimal] (7.718s)
+instances_suite_overnight/load_8x8_k10_c1_s0.json
+  greedy=65 (0.517s)  exact=65 [optimal] (45.089s)
+instances_suite_overnight/load_8x8_k10_c1_s1.json
+  greedy=65 (0.445s)  exact=64 [optimal] (46.09s)
+instances_suite_overnight/load_8x8_k12_c1_s0.json
+  greedy=fail (0.479s)  exact= [infeasible] (303.798s)
+instances_suite_overnight/load_8x8_k12_c1_s1.json
+  greedy=fail (0.435s)  exact= [infeasible] (39.393s)
+instances_suite_overnight/load_8x8_k12_c2_s0.json
+  greedy=71 (0.826s)  exact=71 [optimal] (13.699s)
+instances_suite_overnight/load_8x8_k12_c2_s1.json
+  greedy=77 (0.835s)  exact=77 [optimal] (12.807s)
+instances_suite_overnight/load_8x8_k16_c2_s0.json
+  greedy=99 (1.095s)  exact=99 [optimal] (17.092s)
+instances_suite_overnight/load_8x8_k16_c2_s1.json
+  greedy=98 (1.082s)  exact=98 [optimal] (17.366s)
+instances_suite_overnight/load_8x8_k4_c1_s0.json
+  greedy=21 (0.193s)  exact=21 [optimal] (4.073s)
+instances_suite_overnight/load_8x8_k4_c1_s1.json
+  greedy=29 (0.313s)  exact=29 [optimal] (4.599s)
+instances_suite_overnight/load_8x8_k6_c1_s0.json
+  greedy=30 (0.286s)  exact=30 [optimal] (6.935s)
+instances_suite_overnight/load_8x8_k6_c1_s1.json
+  greedy=34 (0.357s)  exact=34 [optimal] (6.563s)
+instances_suite_overnight/load_8x8_k8_c1_s0.json
+  greedy=51 (0.465s)  exact=51 [optimal] (11.96s)
+instances_suite_overnight/load_8x8_k8_c1_s1.json
+  greedy=49 (0.457s)  exact=49 [optimal] (9.662s)
+instances_suite_overnight/load_8x8_k8_c2_s0.json
+  greedy=48 (0.582s)  exact=48 [optimal] (8.896s)
+instances_suite_overnight/load_8x8_k8_c2_s1.json
+  greedy=48 (0.534s)  exact=48 [optimal] (9.178s)
+instances_suite_overnight/obst_8x8_k6_d10_s0.json
+  greedy=44 (0.492s)  exact=44 [optimal] (6.132s)
+instances_suite_overnight/obst_8x8_k6_d10_s1.json
+  greedy=39 (0.345s)  exact=39 [optimal] (5.679s)
+instances_suite_overnight/obst_8x8_k6_d20_s0.json
+  greedy=47 (0.356s)  exact=47 [optimal] (5.629s)
+instances_suite_overnight/obst_8x8_k6_d20_s1.json
+  greedy=fail (0.283s)  exact= [infeasible] (8.921s)
+instances_suite_overnight/obst_8x8_k6_d30_s0.json
+  greedy=35 (0.187s)  exact=35 [optimal] (4.353s)
+instances_suite_overnight/obst_8x8_k6_d30_s1.json
+  greedy=44 (0.252s)  exact=44 [optimal] (4.421s)
+instances_suite_overnight/planted_10x10_k10_sl0_s0.json
+  greedy=82 (0.299s)  exact=82 [optimal] (14.838s)
+instances_suite_overnight/planted_10x10_k10_sl0_s1.json
+  greedy=79 (0.243s)  exact=79 [optimal] (14.606s)
+instances_suite_overnight/planted_10x10_k14_sl0_s0.json
+  greedy=116 (0.509s)  exact=116 [optimal] (24.777s)
+instances_suite_overnight/planted_10x10_k14_sl0_s1.json
+  greedy=119 (0.376s)  exact=119 [optimal] (23.479s)
+instances_suite_overnight/planted_6x6_k6_sl0_s0.json
+  greedy=22 (0.055s)  exact=22 [optimal] (0.977s)
+instances_suite_overnight/planted_6x6_k6_sl0_s1.json
+  greedy=28 (0.082s)  exact=28 [optimal] (1.179s)
+instances_suite_overnight/planted_6x6_k6_sl1_s0.json
+  greedy=22 (0.16s)  exact=22 [optimal] (1.974s)
+instances_suite_overnight/planted_6x6_k6_sl1_s1.json
+  greedy=27 (0.256s)  exact=27 [optimal] (2.161s)
+instances_suite_overnight/planted_8x8_k12_sl0_s0.json
+  greedy=74 (0.281s)  exact=74 [optimal] (9.15s)
+instances_suite_overnight/planted_8x8_k12_sl0_s1.json
+  greedy=83 (0.373s)  exact=83 [optimal] (9.461s)
+instances_suite_overnight/planted_8x8_k8_sl0_s0.json
+  greedy=46 (0.135s)  exact=46 [optimal] (4.483s)
+instances_suite_overnight/planted_8x8_k8_sl0_s1.json
+  greedy=65 (0.26s)  exact=65 [optimal] (5.688s)
+instances_suite_overnight/planted_8x8_k8_sl1_s0.json
+  greedy=46 (0.465s)  exact=46 [optimal] (8.943s)
+instances_suite_overnight/planted_8x8_k8_sl1_s1.json
+  greedy=65 (0.76s)  exact=65 [optimal] (9.292s)
+instances_suite_overnight/sanity_4x4_k3_c1_s0.json
+  greedy=10 (0.056s)  exact=10 [optimal] (0.248s)
+instances_suite_overnight/sanity_4x4_k3_c1_s1.json
+  greedy=8 (0.039s)  exact=8 [optimal] (0.222s)
+instances_suite_overnight/sanity_5x5_k4_c1_s0.json
+  greedy=14 (0.094s)  exact=14 [optimal] (0.728s)
+instances_suite_overnight/sanity_5x5_k4_c1_s1.json
+  greedy=17 (0.089s)  exact=17 [optimal] (0.716s)
+instances_suite_overnight/sanity_5x5_k5_c2_s0.json
+  greedy=20 (0.142s)  exact=20 [optimal] (0.955s)
+instances_suite_overnight/sanity_5x5_k5_c2_s1.json
+  greedy=22 (0.137s)  exact=22 [optimal] (0.952s)
+instances_suite_overnight/switch_6x6_k6_e0_s0.json
+  greedy=63 (0.653s)  exact=63 [optimal] (6.584s)
+instances_suite_overnight/switch_6x6_k6_e0_s1.json
+  greedy=79 (0.863s)  exact=79 [optimal] (6.846s)
+instances_suite_overnight/switch_6x6_k8_e0_s0.json
+  greedy=58 (0.475s)  exact=58 [optimal] (8.674s)
+instances_suite_overnight/switch_6x6_k8_e0_s1.json
+  greedy=79 (0.703s)  exact=79 [optimal] (8.598s)
+instances_suite_overnight/switch_8x8_k8_e10_s0.json
+  greedy=130 (1.659s)  exact=130 [optimal] (38.399s)
+instances_suite_overnight/switch_8x8_k8_e10_s1.json
+  greedy=129 (1.731s)  exact=129 [timeout] (1203.411s)
