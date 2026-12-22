@@ -2,7 +2,6 @@ from z3 import *
 import time
 
 from Optimizer.GenericSolver import GenericSolver
-from Optimizer.BaseEncoding import BaseEncoding
 from Optimizer.BooleanEncoding import BooleanEncoding
 
 
@@ -21,12 +20,6 @@ class BaseOptimizer(GenericSolver):
         if build_solver:  # skip the big D = n*m model when greedy gives U
             self.set_variables()
             self.set_bool_constraints(self.solver)
-
-        # Instantiate the model variables
-        self.set_variables()
-
-        # Add constraints to the solver engine
-        self.set_bool_constraints(self.solver)
 
     def optimize_routing(self, net_lengths):
         # Update net lengths from found solution
@@ -53,19 +46,6 @@ class BaseOptimizer(GenericSolver):
         self.computing_time = round(time.time() - time_before, 3)
         return result  # sat / unknown, so the caller can see timeouts
 
-
-    def set_constraints(self, engine):
-        engine.add(
-            self.encoding.exactly_one_parent(self.y, self.p) +
-            #self.encoding.propagate_depth(self.p, self.y, self.d) +
-            self.encoding.edge_capacity(self.p) +
-            #self.encoding.set_roots(self.d) +
-            self.encoding.set_terminals(self.y) +
-            self.encoding.link_nodes(self.p, self.y) +
-            self.encoding.no_leafs(self.y, self.p) +
-            self.encoding.distance_lower_bound(self.y)
-        )
-
     def set_bool_constraints(self, engine):
         engine.add(
             self.encoding.exactly_one_parent(self.y, self.p) +
@@ -79,7 +59,6 @@ class BaseOptimizer(GenericSolver):
     def set_variables(self):
         self.y = self.encoding.node_variable()
         self.p = self.encoding.edge_variable()
-        #self.d = self.encoding.distance_variable()
 
     @staticmethod
     def compute_edges(n, m):

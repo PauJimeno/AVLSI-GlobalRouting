@@ -142,10 +142,6 @@ class BooleanEncoding:
             const.append(Sum([If(y[k][u], 1, 0) for u in range(self.n_nodes)]) - 1 <= net_ub[k])
         return const
 
-    def routing_length(self, y):
-        return Sum([If(y[k][u], 1, 0) for u in range(self.n_nodes)
-                    for k in range(self.n_nets)]) - self.n_nets
-
     # ---------- helpers ----------
     def update_net_length(self, net_length):
         self.net_lengths = net_length

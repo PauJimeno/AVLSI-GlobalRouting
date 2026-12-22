@@ -1,2 +1,4 @@
 .idea/
 src/__pycache__/
+src/AVLSI_global_routing_project.egg-info/
+__pycache__/

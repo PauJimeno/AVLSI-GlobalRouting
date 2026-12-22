@@ -190,8 +190,8 @@ gen_grid planted -N p1 -n 8 -m 8 -k 8 --slack 0 --noise 1.0
 
 ```bash
 gen_grid suite --list                          # print the names, write nothing
-gen_grid suite -o instances_suite              # all families, 3 seeds each
-gen_grid suite --seeds 2 -o instances_suite
+gen_grid suite -o instances_suite_initial              # all families, 3 seeds each
+gen_grid suite --seeds 2 -o instances_suite_initial
 gen_grid suite --seeds 1 --only load1 --only planted
 ```
 
@@ -242,17 +242,17 @@ route_grid PATH [PATH ...] [options]
 
 ```bash
 # One instance
-route_grid instances_suite/channel_6x10_k5_e20_s0.json -t 600
+route_grid instances_suite_initial/channel_6x10_k5_e20_s0.json -t 600
 
 # A whole folder, with SVGs and a dedicated results folder
 mkdir -p results
-route_grid instances_suite/ -t 1200 --svg-dir results/svg --csv results/results.csv
+route_grid instances_suite_initial/ -t 1200 --svg-dir results/svg --csv results/results.csv
 
 # Several specific instances
 route_grid a.json b.json -t 300
 
 # Greedy only (seconds for the whole suite)
-route_grid instances_suite/ -M greedy --csv results/greedy.csv
+route_grid instances_suite_initial/ -M greedy --csv results/greedy.csv
 
 # Exact model only, finding its own first routing (no greedy help)
 route_grid instance.json -M exact --start solver -t 600
@@ -301,7 +301,7 @@ Reading the numbers:
 #!/usr/bin/env bash
 OUT=results/overnight
 mkdir -p $OUT/svg
-SUITE=instances_suite
+SUITE=instances_suite_initial
 
 [ -d $SUITE ] || gen_grid suite --seeds 2 -o $SUITE
 
