@@ -65,7 +65,7 @@ gen_grid --help
 route_grid --help
 ```
 
-### Expected layout
+### File layout
 
 ```
 .
