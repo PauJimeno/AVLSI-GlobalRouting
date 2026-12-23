@@ -34,7 +34,7 @@ class RoutingDrawer:
         S, M = self.S, self.M
         self._prepare()
 
-        self.K = max(len(self.nets), 1)
+        self.K = max(len(self.nets), len(self.terms), 1)
         # Offsets stay inside the cell even with many nets
         self.step = min(0.18 * S, 0.8 * S / self.K)
 
